@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boda de Maritza &amp; Noe</title>
+
+  <!-- Vista previa segura para WhatsApp / Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Boda de Maritza &amp; Noe — 28 de diciembre de 2027" />
+  <meta property="og:description" content="Acompáñanos en Atempa, Calnali, Hidalgo. Confirma tu asistencia por WhatsApp." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: rgba(250, 246, 240, 0.88);
+      --gold: #b89758;
+      --gold-light: #e2cfa4;
+      --terracotta: #8c5a46;
+      --text-dark: #3a332c;
+      --text-muted: #5f554b;
+      --floral-bg: url("https://static.vecteezy.com/system/resources/thumbnails/060/005/156/small/elegant-floral-arch-with-white-roses-outdoor-wedding-copyspace-background-romantic-event-setting-free-photo.jpeg");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background:
+        linear-gradient(rgba(58, 51, 44, 0.38), rgba(58, 51, 44, 0.48)),
+        var(--floral-bg) center / cover fixed no-repeat;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 12px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background:
+        linear-gradient(rgba(255, 253, 249, 0.86), rgba(250, 246, 240, 0.90)),
+        var(--floral-bg) center / cover no-repeat;
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--gold-light);
+      border-radius: 18px;
+      padding: 34px 22px 36px;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(28, 20, 12, 0.38);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(184, 151, 88, 0.55);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .media-hidden {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.001;
+      pointer-events: none;
+      bottom: 0;
+      right: 0;
+    }
+
+    .music-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-cream);
+      border: 1px solid var(--gold-light);
+      color: var(--terracotta);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 11px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 42px;
+      line-height: 1.15;
+      color: var(--terracotta);
+      margin: 6px 0;
+    }
+
+    .ampersand {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 30px;
+      color: var(--gold);
+      margin: 2px 0;
+    }
+
+    .full-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: var(--text-dark);
+      margin: 10px 0 16px;
+      line-height: 1.4;
+    }
+
+    .divider {
+      width: 90px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 18px auto;
+    }
+
+    .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding: 0 10px;
+    }
+
+    .countdown-box {
+      background: var(--bg-cream);
+      border: 1px solid rgba(184, 151, 88, 0.35);
+      border-radius: 12px;
+      padding: 14px 12px;
+      margin: 20px 0 14px;
+    }
+
+    .countdown-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-cell {
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid rgba(184, 151, 88, 0.25);
+      border-radius: 10px;
+      padding: 10px 4px;
+    }
+
+    .time-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--terracotta);
+      line-height: 1.1;
+    }
+
+    .time-unit {
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 13px;
+      margin: 14px 0 18px;
+      text-align: center;
+    }
+
+    .detail-box {
+      background: var(--bg-cream);
+      border: 1px solid rgba(184, 151, 88, 0.32);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .detail-title {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .detail-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .detail-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .rsvp-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 310px;
+      background: var(--terracotta);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(140, 90, 70, 0.25);
+    }
+
+    .map-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 310px;
+      background: var(--bg-cream);
+      color: var(--terracotta);
+      border: 1px solid var(--gold);
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    .music-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <video id="bgMusicMedia" class="media-hidden" preload="auto" playsinline>
+    <source src="video_1.mp4" type="video/mp4" />
+    <source src="WhatsApp%20Audio%202026-12-22%20at%202.15.42%20PM.mp4" type="video/mp4" />
+  </video>
+
+  <main class="card">
+    <button id="musicChip" class="music-chip" type="button">♫ Toca para activar música</button>
+
+    <p class="eyebrow">Nos casamos</p>
+
+    <h1 class="couple-names">Maritza</h1>
+    <div class="ampersand">&amp;</div>
+    <h1 class="couple-names">Noe</h1>
+
+    <p class="full-names">
+      Maritza Janeth Hernandez Hilario<br>
+      y<br>
+      Noe Juarez Hernandez
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="quote">
+      “Acompáñanos a celebrar el inicio de nuestra vida juntos, hasta mi final.”
+    </p>
+
+    <section class="countdown-box" aria-label="Cuenta regresiva">
+      <div class="countdown-label">Faltan para el gran día</div>
+      <div class="countdown-grid">
+        <div class="time-cell">
+          <div id="cd-days" class="time-num">000</div>
+          <div class="time-unit">Días</div>
+        </div>
+        <div class="time-cell">
+          <div id="cd-hours" class="time-num">00</div>
+          <div class="time-unit">Horas</div>
+        </div>
+        <div class="time-cell">
+          <div id="cd-mins" class="time-num">00</div>
+          <div class="time-unit">Min</div>
+        </div>
+        <div class="time-cell">
+          <div id="cd-secs" class="time-num">00</div>
+          <div class="time-unit">Seg</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="details-grid">
+      <div class="detail-box">
+        <div class="detail-title">Fecha</div>
+        <div class="detail-text">Martes 28 de Diciembre de 2027</div>
+        <div class="detail-sub">¡Guarda la fecha!</div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-title">Lugar</div>
+        <div class="detail-text">Atempa, Calnali, Hidalgo</div>
+        <div class="detail-sub">Ceremonia y recepción • Detalles por confirmar</div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-title">Código de vestimenta</div>
+        <div class="detail-text">Formal / Etiqueta</div>
+        <div class="detail-sub">Reservamos el blanco para la novia</div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <a
+        class="rsvp-btn"
+        href="https://api.whatsapp.com/send?phone=5215546396997&text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Maritza%20y%20Noe%20el%2028%20de%20diciembre%20de%202027%20en%20Atempa%2C%20Calnali%2C%20Hidalgo%20%E2%9C%A8"
+      >
+        Confirmar asistencia por WhatsApp
+      </a>
+
+      <a
+        class="map-btn"
+        href="https://www.google.com/maps/search/?api=1&query=Atempa%2C+Calnali%2C+Hidalgo%2C+Mexico"
+      >
+        Ver ubicación en Google Maps
+      </a>
+    </div>
+
+    <p class="music-note">♫ Música: Hasta Mi Final (desde el seg. 5)</p>
+
+    <p class="footer-note">
+      Con todo nuestro cariño,<br>
+      Maritza &amp; Noe.
+    </p>
+  </main>
+
+  <script>
+    const weddingDate = new Date("2027-12-28T17:00:00").getTime();
+
+    function updateCountdown() {
+      const diff = weddingDate - Date.now();
+      if (diff <= 0) {
+        ["cd-days", "cd-hours", "cd-mins", "cd-secs"].forEach((id, i) => {
+          document.getElementById(id).textContent = i === 0 ? "0" : "00";
+        });
+        return;
+      }
+      document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000));
+      document.getElementById("cd-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const media = document.getElementById("bgMusicMedia");
+    const chip = document.getElementById("musicChip");
+    const START_AT = 5;
+    let seekApplied = false;
+
+    function applyStartTime() {
+      if (seekApplied) return;
+      if (media.duration && media.duration > START_AT) {
+        try {
+          media.currentTime = START_AT;
+          seekApplied = true;
+        } catch (_) {}
+      }
+    }
+
+    media.addEventListener("loadedmetadata", applyStartTime);
+    media.addEventListener("canplay", applyStartTime);
+    media.addEventListener("ended", () => {
+      media.currentTime = START_AT;
+      media.play().catch(() => {});
+    });
+    media.addEventListener("error", () => {
+      chip.textContent = "♫ Música local no encontrada";
+    });
+
+    async function playFromFive() {
+      media.muted = false;
+      media.volume = 1;
+      try {
+        await media.play();
+        applyStartTime();
+        chip.textContent = "♫ Música sonando (pausar)";
+      } catch (_) {
+        chip.textContent = "♫ Toca aquí para escuchar";
+      }
+    }
+
+    chip.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!media.paused) {
+        media.pause();
+        chip.textContent = "♫ Reproducir música";
+      } else {
+        playFromFive();
+      }
+    });
+
+    ["pointerdown", "touchstart"].forEach((evt) => {
+      window.addEventListener(evt, () => {
+        if (media.paused) playFromFive();
+      }, { once: true, passive: true });
+    });
+  </script>
+</body>
+</html>
